@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo-Force: Can a robot feel without a touch sensor?</title>
+<meta name="description" content="A podcast on virtual touch sensors: robots that get their sense of touch from a camera. What they are, how to build one, and what they can and cannot know.">
+<meta property="og:title" content="Geo-Force: Can a robot feel without a touch sensor?">
+<meta property="og:description" content="A podcast on virtual touch sensors: robots that get their sense of touch from a camera. What they are, how to build one, and what they can and cannot know.">
+<meta property="og:image" content="https://ayadabdalla.github.io/geoforce-podcast/cover.png">
+<link rel="alternate" type="application/rss+xml" title="Geo-Force" href="feed.xml">
+<link rel="icon" href="cover.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="index.html">Geo-Force <span>podcast</span></a>
+  <nav><a href="index.html#episodes">Episodes</a><a href="index.html#theory">Theory video</a><a href="index.html#about">About</a><a href="subscribe.html">RSS</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <p class="meta">A podcast on virtual touch sensors</p>
+    <h1>Can a robot feel without a touch sensor?</h1>
+    <p class="lead">A podcast on virtual touch sensors: robots that get their sense of touch from a camera. What they are, how to build one, and what they can and cannot know.</p>
+    <p class="actions"><a class="button" href="#episodes">Listen to the intro</a><a class="button quiet" href="#theory">Watch the preliminary theory in two minutes</a><a class="button quiet" href="subscribe.html">Subscribe by RSS</a></p>
+  </div>
+  <img src="cover.svg" alt="A curved object pressing into the gel of a touch sensor, with one force arrow on each taxel" width="320" height="320">
+</section>
+<section id="episodes">
+  <h2>Episodes</h2>
+  <ol class="episodes">
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 0 · 1:31</p>
+    <h3><a href="00-intro.html">Intro</a></h3>
+    <p>A short introduction to the podcast: what it is about and what to expect.</p>
+  </div>
+  <button class="play" data-src="audio/00-intro.mp3" data-title="Episode 0: Intro" aria-label="Play the intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 1</p>
+    <h3>What is a virtual touch sensor?</h3>
+    <p>Keep the soft fingertip, drop the electronics, and let a camera predict what the skin would have felt.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 2</p>
+    <h3>Why touch does not scale</h3>
+    <p>Touch sensors are fragile, every lab builds its own, and touch data is scarce. Cameras are cheap, standard and already on the robot.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 3</p>
+    <h3>Three ways to synthesize touch</h3>
+    <p>Simulators, networks that turn images, or any other modality that gives geometry, into touch, and force read straight from video. Each predicts touch without touching. What each one gives you.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 4</p>
+    <h3>What does a virtual touch sensor compute?</h3>
+    <p>Three steps from a depth map to a force on every taxel: render the surface, predict the touch signal, estimate the force.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 5</p>
+    <h3>Phantom touch</h3>
+    <p>Away from the object, the sensor is still in contact with air. That should not count as touch. Why learned sensors hallucinate contact, and a design where only contact with the object gives a force.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 6</p>
+    <h3>How good must the camera be?</h3>
+    <p>How a camera&#x27;s error becomes a force error, and what that means for resolution, noise and distance.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 7</p>
+    <h3>What shape cannot tell</h3>
+    <p>A ripe peach and a wooden peach look the same to a camera. They do not feel the same.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 8</p>
+    <h3>The surface you cannot see</h3>
+    <p>At the moment of contact, the gripper hides exactly the surface it touches. A suggested solution: reconstruct the object once, then track it.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 9</p>
+    <h3>Beyond the gripper</h3>
+    <p>Sensing touch on a skin with a camera is what lets virtual touch leave the gripper. Where it could go next: labelling human demonstrations with contact forces, and prosthetic hands that feel through a camera.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+<li class="episode">
+  <div class="what">
+    <p class="meta">Episode 10</p>
+    <h3>Your questions: can a sequence of contacts reveal stiffness?</h3>
+    <p>One image cannot tell soft from stiff. A reader asked whether watching the grasp close could. An honest answer, and an experiment.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+  </ol>
+  <h2 class="aside">Digressions</h2>
+  <ol class="episodes">
+<li class="episode">
+  <div class="what">
+    <p class="meta">Digression</p>
+    <h3>From one touch sensor to another</h3>
+    <p>Translating the signal of one touch sensor into that of another. It starts from real touch, so it is not virtual touch, but it is a close relative.</p>
+  </div>
+  <span class="soon">coming soon</span>
+</li>
+  </ol>
+</section>
+<section id="theory" class="prose">
+  <h2>The preliminary theory in two minutes</h2>
+  <p>A short video, not an episode: Geo-Force, the preliminary theory behind this podcast, in one breath: three maps, three guarantees, one limit.</p>
+  <video controls preload="metadata" playsinline poster="video/00-trailer-poster.jpeg" src="video/00-trailer.mp4"></video>
+  <p class="alt"><a href="00-trailer.html">Chapters of the video</a> · <a href="https://arxiv.org/pdf/2611.26992">The paper on arXiv</a></p>
+</section>
+<section id="about" class="prose">
+  <h2>About</h2>
+  <p>Touch sensors are fragile and hard to fit on a robot. Cameras are on almost every robot. A virtual touch
+  sensor keeps the soft surface of a real touch sensor and replaces its electronics by a touch signal predicted
+  from what a camera sees.</p>
+  <p>This podcast is about such sensors: why we want them, the ways to build them, what they are good for, and
+  where they fail. Each episode takes one question and answers it in a few minutes, without formulas.</p>
+  <p>The host is Abdullah Ayad, who has worked on artificial touch for four years and wrote
+  <a href="https://arxiv.org/pdf/2611.26992"><cite>Geo-Force: A Theory of Force Sensing from Object Geometry</cite></a>, the preliminary theory that several episodes draw on.</p>
+  <p>The theory is still preliminary. So far, it describes one frozen instant of contact: a single view of the object
+  and a single pose of the sensor. It does not yet follow a sequence of contacts over time. That is the next step
+  towards a general theory of force sensing from geometry.</p>
+</section>
+</main>
+<footer>
+  <p>Abdullah Ayad</p>
+</footer>
+<div class="player" id="player" hidden>
+  <p id="playing"></p>
+  <audio id="audio" controls preload="none"></audio>
+</div>
+<script src="player.js"></script>
+</body>
+</html>

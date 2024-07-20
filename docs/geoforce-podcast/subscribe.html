@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe · Geo-Force</title>
+<meta name="description" content="Subscribe to the Geo-Force podcast: copy the feed address into your podcast app.">
+<meta property="og:title" content="Subscribe · Geo-Force">
+<meta property="og:description" content="Subscribe to the Geo-Force podcast: copy the feed address into your podcast app.">
+<meta property="og:image" content="https://ayadabdalla.github.io/geoforce-podcast/cover.png">
+<link rel="alternate" type="application/rss+xml" title="Geo-Force" href="feed.xml">
+<link rel="icon" href="cover.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="index.html">Geo-Force <span>podcast</span></a>
+  <nav><a href="index.html#episodes">Episodes</a><a href="index.html#theory">Theory video</a><a href="index.html#about">About</a><a href="subscribe.html">RSS</a></nav>
+</header>
+<main>
+<article class="prose">
+  <p class="meta">Subscribe</p>
+  <h1>Subscribe by RSS</h1>
+  <p class="lead">Copy the feed address into your podcast app, and new episodes arrive on their own.</p>
+  <div class="feed">
+    <input id="feed-url" type="text" readonly aria-label="Feed address" value="https://ayadabdalla.github.io/geoforce-podcast/feed.xml">
+    <button class="button" id="copy" type="button">Copy</button>
+  </div>
+  <h2 class="rule">How to use it</h2>
+  <ol>
+    <li>Copy the address above.</li>
+    <li>Open your podcast app and look for "Add by URL", "Follow a show by URL" or "Add RSS feed".</li>
+    <li>Paste the address and confirm.</li>
+  </ol>
+  <p>The address is meant for podcast apps. Opened in a browser it only shows code, or downloads a file.
+  You can also <a href="index.html#episodes">listen on this site</a>.</p>
+</article>
+</main>
+<footer>
+  <p>Abdullah Ayad</p>
+</footer>
+<script>
+const field = document.getElementById("feed-url");
+const copy = document.getElementById("copy");
+field.addEventListener("focus", () => field.select());
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(field.value); }
+  catch { field.select(); document.execCommand("copy"); }
+  copy.textContent = "Copied";
+  setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+});
+</script>
+</body>
+</html>
