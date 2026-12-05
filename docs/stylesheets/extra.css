@@ -29,3 +29,74 @@
   font-weight: 700;
   letter-spacing: 0.01em;
 }
+
+/* Sideways-scrolling photo carousel */
+.carousel {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 0.2rem;
+}
+
+.carousel > img,
+.carousel > video {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #111;
+  scroll-snap-align: center;
+}
+
+/* Portrait carousels: narrower, upright slides (no side bars) */
+.carousel-portrait {
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.carousel-portrait > img,
+.carousel-portrait > video {
+  aspect-ratio: 3 / 4;
+}
+
+.carousel-wrap {
+  position: relative;
+  max-width: 640px;
+  margin: 1em auto;
+}
+
+.carousel-wrap-portrait {
+  max-width: 360px;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-btn.is-off {
+  opacity: 0.25;
+}
+
+.carousel-prev {
+  left: 0.4rem;
+}
+
+.carousel-next {
+  right: 0.4rem;
+}
