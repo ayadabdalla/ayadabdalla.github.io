@@ -119,7 +119,7 @@ Ofcourse I don't have the same feelings anymore towards her, but I still love th
 
 She thought that it is okay to ask me to kiss her, try to touch me frequently, and to tell me that she was putting me above everyone she knows, then flip in a day and treat me less than a stranger, and that I will not be hurt or ask why? It is not possible for someone to change like this in a day. She was interested only in the sexual part or in me as long as I am in a good social situation in life. I didn't give her the former, and things were starting to get rough for me after graduatuon. She lost both reasons. She then decided to punish me for being a bit cold in her view, which I acknowledged and apologized for. What she did to me was incredibly disgusting. I don't wish it on my worst enemies, nor any human being on the planet. However, I also learned from it.
 
-I wanted to leave with grace, and on good terms. This was probably my worst mistake. How could I expect decency from someone who behaved as she did? [continue later]
+I wanted to leave with grace, and on good terms. This was probably my worst mistake. How could I expect decency from someone who behaved in the way she did? Yet, I was still blinded by cognitive dissonance. [continue later]
 
 If you have a binary mind you may not understand how I wrote the last paragraph and the paragraphs about how I loved her. Love is not binary my friends. I know what she did to me. That doesn't mean that I didn't adore her at some point in my life. I did, to the point that I did not want to live when she schocked me with her sudden change. Was it wrong to depend on someone emotionally to this extent? Ofcourse it was. We live, and we learn.
 
@@ -139,11 +139,6 @@ My dear reader this was the deadlock story, you are not a lover if you let go, y
 
 *continue later*
 
-***
-
-"I am going to tell you something about me, but do you promise, you will never tell it to anyone?" She asked. "I promise" I replied. "Pinky promise?" She asked. "Pinky promise" I replied. No matter what happens, this will remain a secret :) If you showed me who you are at the end, I'd rather keep who I am to myself.
-
-***
 
 I think this whole story shouldn't have happened. I shouldn't have let a woman that close. Nevetheless, I still held my boundaries to a great extent, despite the fact that I loved her, and that she was encouraging it. I still do think that hugging her was wrong, eventhough she encouraged it aswell. Her goal was to boost her ego. My goal was to have a genuine connection. I am still proud of myself for not kissing her, or engaging in romance, as she planned. That was always her goal, no matter what she felt about me. She wanted to prove to herself that "oh he doesn't want to engage in romance because either he doesn't know how to deal with women or he is gay". Eventually, she explicitly said it. She always held her arms open for me when she was leaving my home, although she knew that I do not touch women before marriage. She initiated touch way too many times, running her hands on my arms. She tried to seduce me with whispering, or to make me insecure or angry about romance, to prove myself to her, until she explicitly asked.
 
@@ -152,5 +147,12 @@ She didn't understand that men with boundaries do exist. Proposing to her was th
 I have only got close to four women in my life as an adult. For two of them, it was a platonic friendly relationship. In general, I have never partied, nor was interested in such events, but I was rather reserved and by myself. I still think this is the best attitude for a man in this day and age when it comes to relationships with women, and I hope my dear reader that you learn from this story why this holds.
 
 From this story onwards, I tightened my boundaries, and carried that attitude in my next adventures.
+
+
+***
+
+"I am going to tell you something about me, but do you promise, you will never tell it to anyone?" She asked. "I promise" I replied. "Pinky promise?" She asked. "Pinky promise" I replied. No matter what happens, this will remain a secret :) If you showed me who you are at the end, I'd rather keep who I am to myself.
+
+***
 
 [This journey here is under construction and it isn't intended to be read by anyone except those who want to find a reason to keep going in life. I want my fellow warriors to know that there are no limits to human resilience, and that you can be strong, without losing your self or your love. If you came across my profile at one moment in your lives, I hope it will be your vitamin]
