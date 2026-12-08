@@ -56,3 +56,5 @@ From experience, I defeated several lies and smears in this way and struggled wh
 
 Let the fools fool themselves :) Eventually, people around them will get bored and either know they are malicious, or they will discard anything they say about the target as nonsense. It is pretty difficult but it is doable.
 
+If they affected your means of living, take legal action, and leave it at that. If you felt bad, remember that you should be proud. They targeted your heart and authenticity, keep carrying them like a badge of honour :)
+
