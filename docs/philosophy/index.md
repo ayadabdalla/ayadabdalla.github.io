@@ -47,3 +47,12 @@ For those people it is all a social game, because they are not interested in tak
 
 Their games start with the cruel things they do towards their target or others, or bad traits in themselves, that their target is portraying their counter. They can't just copy their target's positive traits, work or ideas. They have to smear him negatively aswell. Since their life is full of such ugliness, it is easy for them to do it. It is their area of expertise :)
 
+
+## How to beat a smear campaign?
+
+I eventually figured out that smear campaigns are easily defeated with conversations. The smearers rely on isolating their target to create an atmosphere of doubt around him. If the target defends himself the smear grows in size. The most effective method is to talk to people directly. 
+
+From experience, I defeated several lies and smears in this way and struggled when I tried to defend myself. No matter how absurd the smears get or how much they grow in size, keep ignoring them. 
+
+Let the fools fool themselves :) Eventually, people around them will get bored and either know they are malicious, or they will discard anything they say about the target as nonsense. It is pretty difficult but it is doable.
+
