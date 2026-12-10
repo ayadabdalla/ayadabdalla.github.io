@@ -12,3 +12,12 @@
     Your browser does not support embedded videos.
   </video>
 </figure>
+
+## 85 kg shape
+
+14 July 2026
+
+<figure markdown>
+  ![Mirror photo of my shape at 85 kg](../assets/training/shape-85kg-2026-07-14.jpeg){ width="360" }
+  <figcaption>Gym + Swimming</figcaption>
+</figure>
