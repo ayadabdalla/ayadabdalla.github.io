@@ -1,5 +1,7 @@
 # Training
 
+**Height:** 183 cm · **Current weight:** 80 kg (as of December 2026)
+
 ## Calisthenics
 
 ### Pull ups
@@ -20,4 +22,12 @@
 <figure markdown>
   ![Mirror photo of my shape at 85 kg](../assets/training/shape-85kg-2026-07-14.jpeg){ width="360" }
   <figcaption>Gym + Swimming</figcaption>
+</figure>
+
+## 82 kg shape
+
+19 July 2026
+
+<figure markdown>
+  ![Mirror photo of my shape at 82 kg](../assets/training/shape-82kg-2026-07-19.jpeg){ width="360" }
 </figure>
