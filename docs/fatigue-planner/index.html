@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatigue day planner</title>
+<meta name="claude:search" content="A minimal interactive day planner based on a transient cognitive fatigue model. You rate your first task on motivation, reward, difficulty and meaning, set your hours and effort budget, and it returns a time and an effort level for every task. The day is drawn as a glowing skyline at dusk, in a dark indigo and ember palette, with blocks whose width is minutes and whose height is effort. A small animated figure beside the headline shows one unit of effort: attention sinking away from the task and one burst lifting it back. A second diagram forks one task line into three options for when effort runs out mid-task: borrow, stop early or coast. A research prototype, also describable as a time and effort allocation tool or schedule optimizer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* One visual world, by choice: the working day as a skyline at dusk.
+     Block width = minutes, block height = effort. Periwinkle for coasting, ember for all in.
+     A single calm column; the sky panel is the only loud element. */
+  --bg: #0a0e1c;
+  --surface: rgba(255, 255, 255, 0.045);
+  --ink: #eef0f8;
+  --muted: #9aa3bf;
+  --line: rgba(255, 255, 255, 0.11);
+  --cool: #7c8be0;
+  --hot: #ff9a5a;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5;
+  background:
+    radial-gradient(900px 480px at 78% -8%, rgba(255, 154, 90, 0.16), transparent 62%),
+    radial-gradient(760px 520px at 8% 0%, rgba(124, 139, 224, 0.20), transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
+  min-height: 100%;
+}
+.wrap { max-width: 740px; margin: 0 auto; padding: 72px 20px 88px; display: flex; flex-direction: column; gap: 72px; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.7rem, 8.4vw, 4.9rem); line-height: 0.98; letter-spacing: -0.015em; }
+h1 em { font-style: italic; background: linear-gradient(100deg, var(--cool), var(--hot) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
+h2 { font-size: 1.7rem; line-height: 1.1; }
+p { margin: 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px 40px; align-items: end; }
+.intro { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.burst { margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.burst figcaption { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); } .burst { max-width: 360px; } }
+.lede { max-width: 44ch; color: var(--muted); font-size: 1.08rem; }
+section { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+
+.sky {
+  border-radius: 26px; padding: 32px 28px 22px; border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 50% 118%, rgba(255, 154, 90, 0.30), transparent 60%),
+    linear-gradient(180deg, #131a3c 0%, #1d1c46 55%, #33264f 100%);
+  box-shadow: 0 30px 80px -40px rgba(124, 139, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.skyline { height: 200px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+.blk {
+  flex: 0 0 auto; width: var(--w); height: var(--h); min-width: 3px; border-radius: 7px 7px 0 0;
+  --c: color-mix(in oklab, var(--hot) calc(var(--e) * 100%), var(--cool));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c) 82%, white) 0%, var(--c) 38%, color-mix(in oklab, var(--c) 62%, #1d1c46) 100%);
+  box-shadow: 0 0 calc(var(--e) * 34px) calc(var(--e) * 2px) color-mix(in oklab, var(--hot) calc(var(--e) * 55%), transparent);
+  transform-origin: bottom; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 45ms);
+  transition: width .4s ease, height .4s ease;
+}
+@keyframes rise { from { transform: scaleY(0.25); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.free { flex: 1 1 0; min-width: 0; }
+.ends { display: flex; justify-content: space-between; gap: 24px; font-size: 0.78rem; letter-spacing: 0.04em; color: rgba(238, 240, 248, 0.62); font-variant-numeric: tabular-nums; }
+.insight { font-family: var(--display); font-size: clamp(1.45rem, 3.6vw, 1.95rem); line-height: 1.18; max-width: 30ch; }
+.error { color: var(--hot); }
+
+.sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 56px; }
+@media (max-width: 560px) { .sliders { grid-template-columns: minmax(0, 1fr); } }
+.slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 12px; align-items: baseline; }
+.slider label { color: var(--muted); }
+.slider output { font-family: var(--display); font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; margin: 0; height: 18px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cool), var(--hot)) 0 / var(--v, 50%) 100% no-repeat, var(--line); }
+.slider input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+.slider input::-moz-range-progress { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cool), var(--hot)); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--ink); border: 0; box-shadow: 0 0 0 5px rgba(255, 154, 90, 0.18); }
+.slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 0; box-shadow: 0 0 0 5px rgba(255, 154, 90, 0.18); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 26px 28px; }
+.field { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+.field input { font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; width: 100%; }
+button { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+button:hover { border-color: rgba(255, 255, 255, 0.4); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; width: fit-content; }
+details summary:hover { color: var(--ink); }
+details > div { margin-top: 28px; display: flex; flex-direction: column; gap: 32px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg span { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
+.hint { color: var(--muted); font-size: 0.85rem; max-width: 60ch; }
+
+.plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 62px 78px; gap: 14px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.row .num { color: var(--muted); font-size: 0.8rem; }
+.row input { font: inherit; color: var(--ink); background: transparent; border: 0; border-radius: 6px; padding: 3px 4px; width: 100%; min-width: 0; }
+.row input::placeholder { color: rgba(238, 240, 248, 0.5); }
+.row .clock { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.row .mins { text-align: right; white-space: nowrap; }
+.row .eff { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+.bar { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--f); border-radius: 2px; background: color-mix(in oklab, var(--hot) calc(var(--e) * 100%), var(--cool)); transition: width .4s ease; }
+.row .effn { min-width: 1.3em; text-align: right; }
+.cols-head { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 62px 78px; gap: 14px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; }
+.cols-head span:nth-child(4) { text-align: right; }
+.cols-head span:nth-child(3) { min-width: 5.9rem; }
+@media (max-width: 560px) {
+  .row, .cols-head { grid-template-columns: 18px minmax(0, 1fr) 58px 64px; gap: 10px; }
+  .row .clock, .cols-head span:nth-child(3) { display: none; }
+  .sky { padding: 22px 16px 14px; border-radius: 20px; }
+}
+.unit { width: 100%; height: auto; display: block; overflow: visible; }
+.unit path, .unit line { fill: none; stroke-linecap: round; }
+.u-base { stroke: var(--line); stroke-width: 1; }
+.u-on { stroke: var(--ink); stroke-width: 2; }
+.u-drift { stroke: var(--cool); stroke-width: 2; stroke-dasharray: 1.5 7; }
+.u-burst { stroke: var(--hot); stroke-width: 4; filter: drop-shadow(0 0 10px rgba(255, 154, 90, 0.75)); }
+.u-spark line { stroke: var(--hot); stroke-width: 2; }
+.u-spark circle { fill: var(--hot); }
+.u-dot { fill: var(--ink); filter: drop-shadow(0 0 8px rgba(238, 240, 248, 0.8)); }
+.u-t { fill: var(--muted); font-family: var(--body); font-size: 15px; }
+.u-t.u-hot { fill: var(--hot); font-family: var(--display); font-size: 23px; }
+.fork-box { overflow-x: auto; }
+.fork { width: 100%; min-width: 560px; height: auto; display: block; }
+.fork path, .fork line { fill: none; stroke-linecap: round; }
+.f-spent circle { fill: var(--hot); filter: drop-shadow(0 0 7px rgba(255, 154, 90, 0.8)); }
+.f-ring circle { fill: var(--bg); stroke: var(--hot); stroke-width: 2; }
+.f-tick { stroke: var(--muted); stroke-width: 1.5; }
+.f-cap { stroke: var(--ink); stroke-width: 3; }
+.f-saved { stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 8; }
+.f-name { font-family: var(--display); font-size: 27px; fill: var(--ink); }
+.f-name.u-hot { fill: var(--hot); }
+.f-name.f-cool { fill: var(--cool); }
+.foot { color: rgba(154, 163, 191, 0.8); font-size: 0.8rem; max-width: 62ch; }
+@media (prefers-reduced-motion: reduce) { .blk { animation: none; transition: none; } .bar i { transition: none; } .u-dot { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="intro">
+      <h1>Plan your day around <em>fatigue</em></h1>
+      <p class="lede">Rate your first task. Get a plan for the day.</p>
+    </div>
+    <figure class="burst">
+      <svg class="unit" viewBox="0 0 360 165" role="img" aria-label="Attention follows the task, sinks away from it, and one burst of effort lifts it back">
+        <line class="u-base" x1="10" y1="40" x2="350" y2="40"/>
+        <path class="u-on" d="M10 40 L90 40"/>
+        <path class="u-drift" d="M90 40 C112 40 116 76 138 86 S166 104 182 102 S204 146 224 138"/>
+        <path class="u-burst" d="M224 138 C252 132 248 40 280 40"/>
+        <path class="u-on" d="M280 40 L350 40"/>
+        <g class="u-spark" transform="translate(224 138)">
+          <line x1="-12" y1="0" x2="-6" y2="0"/><line x1="6" y1="0" x2="12" y2="0"/>
+          <line x1="0" y1="-12" x2="0" y2="-6"/><line x1="0" y1="6" x2="0" y2="12"/>
+          <circle r="3"/>
+        </g>
+        <circle class="u-dot" r="5">
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" path="M10 40 L90 40 C112 40 116 76 138 86 S166 104 182 102 S204 146 224 138 C252 132 248 40 280 40 L350 40"/>
+        </circle>
+        <text class="u-t" x="10" y="24">on task</text>
+        <text class="u-t" x="46" y="136">mind drifts</text>
+        <text class="u-t u-hot" x="266" y="112">1 burst</text>
+      </svg>
+      <figcaption>Effort is counted in bursts. One burst pulls your attention back to the task.</figcaption>
+    </figure>
+  </header>
+
+  <section aria-label="Your day">
+    <div class="sky">
+      <div class="skyline" id="skyline" role="img" aria-label="One block per task: width is time, height is effort"></div>
+      <div class="ends" id="ends" aria-hidden="true"></div>
+    </div>
+    <p class="insight" id="insight" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="rate-title">
+    <h2 id="rate-title">Your first task</h2>
+    <div class="sliders">
+      <div class="slider"><label for="p1">Motivation</label><output id="o1" for="p1"></output><input id="p1" type="range" min="0" max="100" step="1"></div>
+      <div class="slider"><label for="p3">Difficulty</label><output id="o3" for="p3"></output><input id="p3" type="range" min="0" max="100" step="1"></div>
+      <div class="slider"><label for="p2">Reward</label><output id="o2" for="p2"></output><input id="p2" type="range" min="0" max="100" step="1"></div>
+      <div class="slider"><label for="p4">Meaning</label><output id="o4" for="p4"></output><input id="p4" type="range" min="0" max="100" step="1"></div>
+    </div>
+    <div class="fields">
+      <label class="field" for="n">Tasks<input id="n" type="number" min="1" max="16" step="1" inputmode="numeric"></label>
+      <label class="field" for="hours">Hours<input id="hours" type="number" min="0.5" max="12" step="0.5" inputmode="decimal"></label>
+      <label class="field" for="start">Start<input id="start" type="time"></label>
+    </div>
+    <details>
+      <summary>More settings</summary>
+      <div>
+        <div class="seg" id="presets"><span>Examples</span>
+          <button type="button" data-p="80,20,80,50">Motivated researcher</button>
+          <button type="button" data-p="10,50,10,20">Unmotivated employee</button>
+        </div>
+        <div class="fields">
+          <label class="field" for="E">Effort budget<input id="E" type="number" min="1" max="320" step="1" inputmode="numeric"></label>
+          <label class="field" for="le">Least effort<input id="le" type="number" min="0" max="20" step="1" inputmode="numeric"></label>
+          <label class="field" for="ue">Most effort<input id="ue" type="number" min="1" max="20" step="1" inputmode="numeric"></label>
+          <label class="field" for="lt">Shortest task (min)<input id="lt" type="number" min="0" max="240" step="5" inputmode="numeric"></label>
+          <label class="field" for="ut">Longest task (min)<input id="ut" type="number" min="1" max="240" step="5" inputmode="numeric"></label>
+        </div>
+        <p class="hint">Later tasks drift from the first one.</p>
+        <div class="seg"><span>Drift</span>
+          <button type="button" id="mode-typical" aria-pressed="true">Typical</button>
+          <button type="button" id="mode-random" aria-pressed="false">Random</button>
+          <button type="button" id="reroll" hidden>Draw another day</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="plan-title">
+    <div class="plan-head">
+      <h2 id="plan-title">The plan</h2>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <div>
+      <div class="cols-head" aria-hidden="true"><span></span><span>Task</span><span>When</span><span>Time</span><span>Effort</span></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="out-title">
+    <h2 id="out-title">Out of effort before the task ends?</h2>
+    <div class="fork-box">
+      <svg class="fork" viewBox="0 0 760 290" role="img" aria-label="A task line with four bursts reaches the point where effort is spent and forks into three options: borrow, stop early, or coast">
+        <path class="u-on" d="M30 150 L300 150"/>
+        <g class="f-spent"><circle cx="75" cy="150" r="5"/><circle cx="145" cy="150" r="5"/><circle cx="215" cy="150" r="5"/><circle cx="285" cy="150" r="5"/></g>
+        <text class="u-t" x="30" y="126">planned bursts</text>
+        <line class="f-tick" x1="300" y1="138" x2="300" y2="162"/>
+        <text class="u-t" x="300" y="190" text-anchor="middle">effort spent</text>
+
+        <path class="u-on" d="M300 150 C350 150 350 62 400 62 L520 62"/>
+        <g class="f-ring"><circle cx="415" cy="62" r="5"/><circle cx="462" cy="62" r="5"/><circle cx="509" cy="62" r="5"/></g>
+        <text class="f-name u-hot" x="548" y="62">Borrow</text>
+        <text class="u-t" x="548" y="86">later tasks get less</text>
+
+        <path class="u-on" d="M300 150 L392 150"/>
+        <line class="f-cap" x1="392" y1="136" x2="392" y2="164"/>
+        <path class="f-saved" d="M400 150 L520 150"/>
+        <text class="f-name" x="548" y="150">Stop early</text>
+        <text class="u-t" x="548" y="174">bank the minutes</text>
+
+        <path class="u-drift" d="M300 150 C356 150 372 222 432 232 S500 238 520 238"/>
+        <text class="f-name f-cool" x="548" y="238">Coast</text>
+        <text class="u-t" x="548" y="262">output drops</text>
+      </svg>
+    </div>
+    <p class="lede">The plan does not cover this. If you borrow, lower the effort budget and re-plan the rest.</p>
+  </section>
+
+  <p class="foot">Research prototype. Not calibrated on data, not medical advice. Inputs stay in your browser.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'fatigue-planner-v2', OLD_KEY = 'fatigue-planner-v1';
+  var DEFAULTS = { p: [80, 20, 30, 50], n: 10, hours: 8, E: 100, lt: 10, ut: 120, le: 1, ue: 15, start: '09:00', mode: 'random', seed: 17, names: [] };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function load(initial) {
+    var s = {};
+    try {
+      s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s) { var old = JSON.parse(localStorage.getItem(OLD_KEY) || '{}') || {}; s = Array.isArray(old.names) ? { names: old.names } : {}; }
+    } catch (e) { s = {}; }
+    var out = {};
+    Object.keys(DEFAULTS).forEach(function (k) {
+      var v = initial && initial[k] !== undefined ? initial[k] : s[k];
+      out[k] = v === undefined ? JSON.parse(JSON.stringify(DEFAULTS[k])) : v;
+    });
+    if (!Array.isArray(out.p) || out.p.length !== 4) out.p = DEFAULTS.p.slice();
+    if (!Array.isArray(out.names)) out.names = [];
+    return out;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Parameter trajectories: P[z][i], z = motivation, reward, difficulty, meaning.
+  function trajectories(s) {
+    var r = s.mode === 'random' ? rng(s.seed) : null;
+    var P = [[], [], [], []];
+    for (var z = 0; z < 4; z++) P[z].push(s.p[z]);
+    for (var i = 1; i < s.n; i++) {
+      for (z = 0; z < 4; z++) {
+        var lo = z === 2 ? 1.0 : 0.8, hi = 1.1;
+        var g = r ? lo + (hi - lo) * r() : (lo + hi) / 2;
+        P[z].push(Math.min(100, Math.max(0, g * P[z][i - 1])));
+      }
+    }
+    return P;
+  }
+
+  // Exact minimum of sum cost(i, k) over integers k in [lo, hi] with sum k <= budget.
+  function allocate(n, lo, hi, budget, cost) {
+    var INF = Infinity, W = budget + 1;
+    var best = new Float64Array(W).fill(INF), next = new Float64Array(W);
+    var choice = new Int16Array(n * W);
+    best[0] = 0;
+    for (var i = 0; i < n; i++) {
+      next.fill(INF);
+      for (var k = lo; k <= hi; k++) {
+        var c = cost(i, k);
+        for (var s = 0; s + k < W; s++) {
+          var b = best[s];
+          if (b === INF) continue;
+          var v = b + c, t = s + k;
+          if (v < next[t]) { next[t] = v; choice[i * W + t] = k; }
+        }
+      }
+      var tmp = best; best = next; next = tmp;
+    }
+    var at = -1, val = INF;
+    for (var q = 0; q < W; q++) if (best[q] < val) { val = best[q]; at = q; }
+    if (at < 0) return null;
+    var out = new Array(n);
+    for (i = n - 1; i >= 0; i--) { out[i] = choice[i * W + at]; at -= out[i]; }
+    return out;
+  }
+
+  function solve(s) {
+    var T = Math.round(s.hours * 60);
+    if (s.lt > s.ut) return { error: 'The shortest task is longer than the longest task. Fix the limits per task.' };
+    if (s.le > s.ue) return { error: 'The least effort is above the most effort. Fix the limits per task.' };
+    if (s.n * s.lt > T) return { error: s.n + ' tasks of at least ' + s.lt + ' minutes do not fit in ' + s.hours + ' hours. Add hours, drop tasks or lower the shortest task.' };
+    if (s.n * s.le > s.E) return { error: s.n + ' tasks of at least ' + s.le + ' bursts need more than ' + s.E + ' bursts. Raise the effort budget or drop tasks.' };
+    var P = trajectories(s);
+    var a = [], b = [], c = [];
+    for (var i = 0; i < s.n; i++) { a.push(P[0][i] + P[1][i] + P[3][i]); b.push(P[1][i]); c.push(P[2][i]); }
+    var x = allocate(s.n, s.lt, s.ut, T, function (i, k) { return k * k - a[i] * k; });
+    var y = allocate(s.n, s.le, s.ue, s.E, function (i, k) { return k * k * k - 0.5 * c[i] * k * k - b[i] * k; });
+    if (!x || !y) return { error: 'No schedule fits these limits.' };
+    var wantX = 0, wantY = 0;
+    for (i = 0; i < s.n; i++) {
+      wantX += Math.min(s.ut, Math.max(s.lt, a[i] / 2));
+      wantY += Math.min(s.ue, Math.max(s.le, (c[i] + Math.sqrt(c[i] * c[i] + 12 * b[i])) / 6));
+    }
+    var sum = function (v) { return v.reduce(function (p, q) { return p + q; }, 0); };
+    return { x: x, y: y, T: T, sumX: sum(x), sumY: sum(y), timeScarce: wantX > T + 0.5, effortScarce: wantY > s.E + 0.5, P: P };
+  }
+
+  function clock(start, mins) {
+    var parts = /^(\d{1,2}):(\d{2})$/.exec(start || '') || [0, 9, 0];
+    var t = ((+parts[1]) * 60 + (+parts[2]) + mins) % 1440;
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function nameOf(i) { return (state.names[i] || '').trim() || 'Task ' + (i + 1); }
+  function plural(k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); }
+
+  function insight(s, r) {
+    var top = r.y.filter(function (v) { return v === s.ue; }).length;
+    var low = r.y.filter(function (v) { return v === s.le; }).length;
+    var parts = [];
+    if (r.effortScarce) {
+      if (top > 1 && low > 0) parts.push('Go all in on ' + plural(top, 'task') + '. Coast through ' + low + '.');
+      else parts.push('Effort is scarce. Save it for the hardest tasks.');
+    }
+    if (r.timeScarce && !parts.length) parts.push('The day is short. Every task is trimmed equally.');
+    if (!parts.length) parts.push((r.T - r.sumX) + ' minutes to spare.');
+    return parts.join(' ');
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  var blocks = [], rowsBuilt = -1;
+
+  function buildRows(s) {
+    var rows = $('rows');
+    rows.textContent = '';
+    for (var i = 0; i < s.n; i++) {
+      var row = el('div', 'row');
+      row.appendChild(el('span', 'num', String(i + 1)));
+      var inp = el('input');
+      inp.type = 'text'; inp.id = 'name-' + i; inp.maxLength = 60; inp.placeholder = 'Task ' + (i + 1);
+      inp.setAttribute('aria-label', 'Name of task ' + (i + 1));
+      inp.value = s.names[i] || '';
+      inp.addEventListener('input', (function (k, node) { return function () { state.names[k] = node.value; save(); }; })(i, inp));
+      row.appendChild(inp);
+      row.appendChild(el('span', 'clock'));
+      row.appendChild(el('span', 'mins'));
+      var eff = el('div', 'eff');
+      var bar = el('span', 'bar'); bar.appendChild(el('i'));
+      eff.appendChild(bar); eff.appendChild(el('span', 'effn'));
+      row.appendChild(eff);
+      rows.appendChild(row);
+    }
+    rowsBuilt = s.n;
+  }
+
+  function render() {
+    var s = state, r = solve(s);
+    ['p1', 'p2', 'p3', 'p4'].forEach(function (id, z) { $(id).value = s.p[z]; $(id).style.setProperty('--v', s.p[z] + '%'); $('o' + (z + 1)).textContent = s.p[z]; });
+    Array.prototype.forEach.call($('presets').children, function (bt) { bt.setAttribute('aria-pressed', String(bt.dataset.p === s.p.join(','))); });
+    $('mode-typical').setAttribute('aria-pressed', String(s.mode === 'typical'));
+    $('mode-random').setAttribute('aria-pressed', String(s.mode === 'random'));
+    $('reroll').hidden = s.mode !== 'random';
+    if (rowsBuilt !== s.n) buildRows(s);
+
+    var sky = $('skyline'), ins = $('insight'), ends = $('ends');
+    if (r.error) {
+      ins.textContent = r.error; ins.className = 'insight error';
+      sky.textContent = ''; blocks = []; ends.textContent = '';
+      Array.prototype.forEach.call($('rows').children, function (row) { row.children[2].textContent = ''; row.children[3].textContent = ''; row.children[4].lastChild.textContent = ''; });
+      return;
+    }
+    ins.className = 'insight'; ins.textContent = insight(s, r);
+
+    if (blocks.length !== s.n) {
+      sky.textContent = ''; blocks = [];
+      for (var i = 0; i < s.n; i++) { var b = el('div', 'blk'); b.style.setProperty('--i', i); sky.appendChild(b); blocks.push(b); }
+      sky.appendChild(el('div', 'free'));
+    }
+    var gapShare = 0.25;
+    var t = 0;
+    for (i = 0; i < s.n; i++) {
+      var e = s.ue > s.le ? (r.y[i] - s.le) / (s.ue - s.le) : 1;
+      var blk = blocks[i];
+      blk.style.setProperty('--w', 'calc(' + (r.x[i] / r.T * 100).toFixed(3) + '% - 3px)');
+      blk.style.setProperty('--h', Math.max(4, r.y[i] / s.ue * 100).toFixed(2) + '%');
+      blk.style.setProperty('--e', e.toFixed(3));
+      blk.title = nameOf(i) + ': ' + r.x[i] + ' min, effort ' + r.y[i] + ' of ' + s.ue;
+      var row = $('rows').children[i];
+      row.children[2].textContent = clock(s.start, t) + '–' + clock(s.start, t + r.x[i]);
+      row.children[3].textContent = r.x[i] + ' min';
+      var fill = row.children[4].firstChild.firstChild;
+      fill.style.setProperty('--f', (r.y[i] / s.ue * 100).toFixed(1) + '%'); fill.style.setProperty('--e', e.toFixed(3));
+      row.children[4].lastChild.textContent = r.y[i];
+      row.children[4].title = 'Effort ' + r.y[i] + ' of ' + s.ue + ' bursts';
+      t += r.x[i];
+    }
+    ends.textContent = '';
+    ends.appendChild(el('span', '', clock(s.start, 0)));
+    ends.appendChild(el('span', '', 'width = time · height = effort'));
+    ends.appendChild(el('span', '', clock(s.start, r.T)));
+    last = r;
+  }
+
+  function num(id, lo, hi, fallback, isInt) {
+    var v = parseFloat($(id).value);
+    if (!isFinite(v)) return fallback;
+    v = Math.min(hi, Math.max(lo, v));
+    return isInt ? Math.round(v) : Math.round(v * 2) / 2;
+  }
+  function readFields() {
+    state.n = num('n', 1, 16, state.n, true);
+    state.hours = num('hours', 0.5, 12, state.hours, false);
+    state.E = num('E', 1, 320, state.E, true);
+    state.lt = num('lt', 0, 240, state.lt, true);
+    state.ut = num('ut', 1, 240, state.ut, true);
+    state.le = num('le', 0, 20, state.le, true);
+    state.ue = num('ue', 1, 20, state.ue, true);
+    if ($('start').value) state.start = $('start').value;
+  }
+  function writeFields() { ['n', 'hours', 'E', 'lt', 'ut', 'le', 'ue', 'start'].forEach(function (k) { $(k).value = state[k]; }); }
+  function update() { save(); render(); }
+
+  var state, last = null;
+  function start(initial) {
+    state = load(initial && initial.p ? initial : null);
+    writeFields();
+    ['p1', 'p2', 'p3', 'p4'].forEach(function (id, z) {
+      $(id).addEventListener('input', function () { state.p[z] = +$(id).value; update(); });
+    });
+    ['n', 'hours', 'E', 'lt', 'ut', 'le', 'ue', 'start'].forEach(function (id) {
+      $(id).addEventListener('change', function () { readFields(); writeFields(); update(); });
+    });
+    $('presets').addEventListener('click', function (ev) {
+      var bt = ev.target.closest('button'); if (!bt) return;
+      state.p = bt.dataset.p.split(',').map(Number); update();
+    });
+    $('mode-typical').addEventListener('click', function () { state.mode = 'typical'; update(); });
+    $('mode-random').addEventListener('click', function () { state.mode = 'random'; update(); });
+    $('reroll').addEventListener('click', function () { state.seed = (state.seed * 1664525 + 1013904223) >>> 0; update(); });
+    $('copy').addEventListener('click', function () {
+      if (!last) return;
+      var t = 0, lines = [];
+      for (var i = 0; i < state.n; i++) {
+        lines.push(clock(state.start, t) + '-' + clock(state.start, t + last.x[i]) + '  ' + nameOf(i) + ': ' + last.x[i] + ' min, effort ' + last.y[i] + ' of ' + state.ue);
+        t += last.x[i];
+      }
+      var bt = $('copy'), done = function (msg) { bt.textContent = msg; setTimeout(function () { bt.textContent = 'Copy'; }, 1800); };
+      try { navigator.clipboard.writeText(lines.join('\n')).then(function () { done('Copied'); }, function () { done('Copy was blocked'); }); }
+      catch (e) { done('Copy was blocked'); }
+    });
+    render();
+    if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(function () { return state; });
+  }
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+  else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+</script>
+</body>
+</html>

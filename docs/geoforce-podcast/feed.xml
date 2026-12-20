@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Geo-Force</title>
+    <link>https://ayadabdalla.github.io/geoforce-podcast/</link>
+    <atom:link href="https://ayadabdalla.github.io/geoforce-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <description>A podcast on virtual touch sensors: robots that get their sense of touch from a camera. What they are, how to build one, and what they can and cannot know.</description>
+    <itunes:author>Abdullah Ayad</itunes:author>
+    <itunes:owner>
+      <itunes:name>Abdullah Ayad</itunes:name>
+      <itunes:email>abdallahayman772@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://ayadabdalla.github.io/geoforce-podcast/cover.png"/>
+    <itunes:category text="Science"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>serial</itunes:type>
+    <item>
+      <title>Intro</title>
+      <description>A short introduction to the podcast: what it is about and what to expect.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/00-intro.html</link>
+      <guid isPermaLink="false">geoforce-00-intro</guid>
+      <pubDate>Fri, 18 Dec 2026 18:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/00-intro.mp3" length="823725" type="audio/mpeg"/>
+      <itunes:duration>69</itunes:duration>
+      <itunes:episode>0</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>What is a virtual touch sensor?</title>
+      <description>Keep the soft fingertip, drop the electronics, and let a camera predict what the skin would have felt.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/01-what-is-a-virtual-touch-sensor.html</link>
+      <guid isPermaLink="false">geoforce-01-virtual-touch-sensor</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/01-what-is-a-virtual-touch-sensor.mp3" length="758637" type="audio/mpeg"/>
+      <itunes:duration>63</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Why touch does not scale</title>
+      <description>Touch sensors come in many shapes and rely on different physics, every lab builds its own, and touch data stays scarce. The taxel grid is one effort to give touch a common form.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/02-why-touch-does-not-scale.html</link>
+      <guid isPermaLink="false">geoforce-02-why-touch-does-not-scale</guid>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/02-why-touch-does-not-scale.mp3" length="1076589" type="audio/mpeg"/>
+      <itunes:duration>90</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Three ways to synthesize touch</title>
+      <description>Touch can be synthesized by a neural network that predicts touch, by a physics simulator, or by predicting force directly from a sequence of depth images. The advantage of each.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/03-three-ways-to-synthesize-touch.html</link>
+      <guid isPermaLink="false">geoforce-03-three-ways-to-synthesize-touch</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/03-three-ways-to-synthesize-touch.mp3" length="1086669" type="audio/mpeg"/>
+      <itunes:duration>90</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>The mathematical framework</title>
+      <description>The Geo-Force can be computed as a composition of three maps: render, touch and force. Any two can be composed, or all three end to end. This makes the Geo-Force a concept of its own: a quantity like pressure or force, that can be computed in more than one way.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/04-the-mathematical-framework.html</link>
+      <guid isPermaLink="false">geoforce-04-the-mathematical-framework</guid>
+      <pubDate>Tue, 22 Dec 2026 16:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/04-the-mathematical-framework.mp3" length="739629" type="audio/mpeg"/>
+      <itunes:duration>62</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Phantom touch</title>
+      <description>In free air, the skin is still in contact with air particles, but that contact is negligible. Sensing points underneath the skin and a threshold on their distance to the object make the force vanish when there is no contact.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/05-phantom-touch.html</link>
+      <guid isPermaLink="false">geoforce-05-phantom-touch</guid>
+      <pubDate>Wed, 23 Dec 2026 20:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/05-phantom-touch.mp3" length="719469" type="audio/mpeg"/>
+      <itunes:duration>60</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

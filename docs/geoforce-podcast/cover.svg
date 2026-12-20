@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1400">
+<rect width="1400" height="1400" fill="#0f2b29"/>
+<rect x="200" y="720" width="1000" height="140" rx="14" fill="#63cfc3"/>
+<circle cx="700" cy="430" r="330" fill="#f2c879"/>
+<g fill="#f4efe4">
+  <rect x="539" y="900" width="22" height="38"/><path d="M520 932 L580 932 L550 978 z"/>
+  <rect x="614" y="900" width="22" height="161"/><path d="M595 1055 L655 1055 L625 1101 z"/>
+  <rect x="689" y="900" width="22" height="200"/><path d="M670 1094 L730 1094 L700 1140 z"/>
+  <rect x="764" y="900" width="22" height="161"/><path d="M745 1055 L805 1055 L775 1101 z"/>
+  <rect x="839" y="900" width="22" height="38"/><path d="M820 932 L880 932 L850 978 z"/>
+</g>
+<text x="700" y="1290" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="150" fill="#f4efe4">Geo-Force</text>
+</svg>
