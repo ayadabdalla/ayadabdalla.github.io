@@ -81,5 +81,16 @@
       <itunes:episode>5</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
     </item>
+    <item>
+      <title>How good must the camera be?</title>
+      <description>The geometry need not come from a camera: any sensor that measures 3D will do, or even a simulation. The depth noise must be much smaller than the thickness of the skin, and the point spacing much smaller than the surface details of the object. For real cameras, the depth resolution also depends on the distance between the lens and the object.</description>
+      <link>https://ayadabdalla.github.io/geoforce-podcast/06-how-good-must-the-camera-be.html</link>
+      <guid isPermaLink="false">geoforce-06-how-good-must-the-camera-be</guid>
+      <pubDate>Fri, 25 Dec 2026 22:00:00 +0000</pubDate>
+      <enclosure url="https://ayadabdalla.github.io/geoforce-podcast/audio/06-how-good-must-the-camera-be.mp3" length="735021" type="audio/mpeg"/>
+      <itunes:duration>61</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
   </channel>
 </rss>
