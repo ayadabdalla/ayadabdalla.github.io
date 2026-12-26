@@ -21,3 +21,5 @@ This time, it is not to feel resilient, but to lend the strength I gained to som
 [Freiburg MSc](freiburg_msc.md)
 
 [PhD journey (Nuremberg, ..)](phd_journey.md)
+
+[Geo-Force story](geo_force_story.md)
